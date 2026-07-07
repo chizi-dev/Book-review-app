@@ -1,0 +1,13 @@
+
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.DS_Store
+.log
+alembic/versions/*.pyc
+*.db
+.pytest_cache/
+celerybeat-schedule

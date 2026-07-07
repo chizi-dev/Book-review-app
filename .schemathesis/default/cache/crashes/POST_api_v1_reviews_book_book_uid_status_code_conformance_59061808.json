@@ -1,0 +1,91 @@
+{
+  "operation": "POST /api/v1/reviews/book/{book_uid}",
+  "method": "POST",
+  "path_template": "/api/v1/reviews/book/{book_uid}",
+  "fingerprint": "59061808",
+  "case_id": "GWBjxD",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"rating\": 0, \"review_text\": \"\"}' http://localhost:8000/api/v1/reviews/book/0",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/reviews/book/0",
+      "url_template": "http://localhost:8000/api/v1/reviews/book/{book_uid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.22.3",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "GWBjxD",
+        "Content-Type": "application/json",
+        "Content-Length": "32"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Mon, 06 Jul 2026 16:38:43 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented HTTP status code\n\nReceived: 401\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.440026193857193e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive",
+          "HEADER": "negative",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing `Authorization` at header",
+            "location": null,
+            "parameter": "Authorization",
+            "parameter_location": "HEADER",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "book_uid": "0"
+          },
+          "HEADER": {}
+        }
+      },
+      "path": "/api/v1/reviews/book/{book_uid}",
+      "path_parameters": {
+        "book_uid": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "rating": 0,
+          "review_text": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}

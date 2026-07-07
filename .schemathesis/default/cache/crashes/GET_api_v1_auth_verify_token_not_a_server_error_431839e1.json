@@ -1,0 +1,86 @@
+{
+  "operation": "GET /api/v1/auth/verify/{token}",
+  "method": "GET",
+  "path_template": "/api/v1/auth/verify/{token}",
+  "fingerprint": "431839e1",
+  "case_id": "NvXECT",
+  "code_sample": "curl -X GET http://localhost:8000/api/v1/auth/verify/0",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:8000/api/v1/auth/verify/0",
+      "url_template": "http://localhost:8000/api/v1/auth/verify/{token}",
+      "headers": {
+        "User-Agent": "schemathesis/4.22.3",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "NvXECT"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "date": "Mon, 06 Jul 2026 16:38:43 GMT",
+          "server": "uvicorn",
+          "content-length": "68",
+          "content-type": "application/json"
+        },
+        "body": "{\"message\":\"Oops! Something went wrong\",\"error_code\":\"server_error\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0001491997390985489,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "token"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "token": "0"
+          }
+        }
+      },
+      "path": "/api/v1/auth/verify/{token}",
+      "path_parameters": {
+        "token": "[Filtered]"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null
+    }
+  ]
+}

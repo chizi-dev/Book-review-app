@@ -1,0 +1,81 @@
+{
+  "operation": "POST /api/v1/auth/login",
+  "method": "POST",
+  "path_template": "/api/v1/auth/login",
+  "fingerprint": "4d8ace4e",
+  "case_id": "SRdHk4",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"email\": \"000000000000000000000000000000000000000\", \"password\": \"000000\"}' http://localhost:8000/api/v1/auth/login",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/auth/login",
+      "url_template": "http://localhost:8000/api/v1/auth/login",
+      "headers": {
+        "User-Agent": "schemathesis/4.22.3",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "SRdHk4",
+        "Content-Type": "application/json",
+        "Content-Length": "74"
+      },
+      "response": {
+        "status_code": 403,
+        "headers": {
+          "date": "Mon, 06 Jul 2026 16:38:35 GMT",
+          "server": "uvicorn",
+          "content-length": "74",
+          "content-type": "application/json"
+        },
+        "body": "{\"message\":\"Invalid email or password\",\"error_code\":\"invalid_credentials\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented HTTP status code\n\nReceived: 403\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0034920000471174717,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Object with valid 'email' value: Near-boundary length string",
+            "location": null,
+            "parameter": "application/json",
+            "parameter_location": "BODY",
+            "scenario": "valid_object"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/v1/auth/login",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "email": "000000000000000000000000000000000000000",
+          "password": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}
